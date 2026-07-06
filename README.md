@@ -43,11 +43,20 @@ A pasta `Referencias/` (fotos originais do cliente, briefing, prints de aprovaç
 
 | Item | Valor |
 |---|---|
+| Domínio de produção | `https://hiperbaricacampinas.com.br` |
 | WhatsApp (todos os CTAs) | `(19) 3733-4733` → `https://wa.me/551937334733` |
 | Endereço / mapa (seção Contato) | R. Dr. Delfino Cintra, 991 — Botafogo, Campinas/SP, 13020-100 |
+| Horário de funcionamento (JSON-LD) | Seg–Sex 07h–20h, Sáb 08h–12h, Dom fechado |
 | Rodapé | "Desenvolvido por EFSM" com link para `eufacoseu.marketing` (com UTMs) |
 
 Se o número de WhatsApp precisar mudar no futuro, ele está hardcoded em `index.html` — basta buscar/substituir `551937334733` (9 ocorrências).
+
+## SEO
+
+- `<title>` e `<meta name="description">` otimizados (≤60 e ≤155 caracteres), com a keyword principal ("Câmara Hiperbárica Campinas") no início do title.
+- `<link rel="canonical">` e Open Graph (`og:url`, `og:image`) apontando para o domínio de produção.
+- Dados estruturados **JSON-LD (`MedicalBusiness`)** no `<head>`, com nome, endereço, telefone, horário de funcionamento, região atendida e ano de fundação.
+  - Os campos `geo` (latitude/longitude) e `medicalSpecialty` sugeridos originalmente pela QA foram **deixados de fora de propósito**: as coordenadas fornecidas não batiam com o endereço/CEP real (validei via geocoding), e `"HyperbaricMedicine"` não é um valor válido da enumeração `MedicalSpecialty` do schema.org. Publicar dado estruturado incorreto é pior do que omitir o campo.
 
 ## Rodando localmente
 
