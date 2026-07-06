@@ -1,0 +1,13 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Configuração local do Claude Code (não faz parte do projeto)
+.claude/
+
+# Materiais de referência do cliente (fotos originais, briefing, copy aprovada)
+# Não devem ser versionados nem, principalmente, ir para o deploy.
+Referencias/
+
+# Dependências locais, caso algum dev use ferramentas de build/teste
+node_modules/
