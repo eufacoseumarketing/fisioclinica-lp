@@ -64,7 +64,8 @@
     });
   }
 
-  /* Carousel — "Nossa estrutura" photo carousel, prev/next scroll by one slide */
+  /* Carousel — "Nossa estrutura" photo carousel, prev/next scroll by one slide.
+     Loops around: past the last slide it wraps to the first, and vice-versa. */
   var track = document.getElementById("carousel-track");
   if (track) {
     var prevBtn = document.querySelector(".carousel__nav--prev");
@@ -73,7 +74,18 @@
       var slide = track.querySelector(".carousel__slide");
       if (!slide) return;
       var gap = parseFloat(getComputedStyle(track).columnGap) || 16;
-      track.scrollBy({ left: dir * (slide.getBoundingClientRect().width + gap), behavior: "smooth" });
+      var step = slide.getBoundingClientRect().width + gap;
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      var atEnd = track.scrollLeft >= maxScroll - 4;
+      var atStart = track.scrollLeft <= 4;
+
+      if (dir === 1 && atEnd) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (dir === -1 && atStart) {
+        track.scrollTo({ left: maxScroll, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: dir * step, behavior: "smooth" });
+      }
     };
     if (prevBtn) prevBtn.addEventListener("click", function () { scrollByStep(-1); });
     if (nextBtn) nextBtn.addEventListener("click", function () { scrollByStep(1); });

@@ -45,12 +45,12 @@ A pasta `Referencias/` (fotos originais do cliente, briefing, prints de aprovaç
 | Item | Valor |
 |---|---|
 | Domínio de produção | `https://hiperbaricacampinas.com.br` |
-| WhatsApp (todos os CTAs) | `(19) 3733-4733` → `https://wa.me/551937334733` |
+| WhatsApp (todos os CTAs) | `(19) 9 8969-3868` → `https://wa.me/5519989693868` |
 | Endereço / mapa (seção Contato) | R. Dr. Delfino Cintra, 991 — Botafogo, Campinas/SP, 13020-100 |
 | Horário de funcionamento (JSON-LD) | Seg–Sex 07h–20h, Sáb 08h–12h, Dom fechado |
 | Rodapé | "Desenvolvido por EFSM" com link para `eufacoseu.marketing` (com UTMs) |
 
-Se o número de WhatsApp precisar mudar no futuro, ele está hardcoded em `index.html` — basta buscar/substituir `551937334733` (9 ocorrências).
+Se o número de WhatsApp precisar mudar no futuro, ele está hardcoded em `index.html` — basta buscar/substituir `5519989693868` (10 ocorrências, incluindo o JSON-LD).
 
 ## SEO
 
@@ -87,4 +87,3 @@ npx serve .
 ## Pendências conhecidas
 
 - [ ] Substituir o logotipo provisório quando o cliente finalizar o novo.
-- [ ] Confirmar com o cliente se o número de WhatsApp `(19) 3733-4733` recebe mensagens do WhatsApp Business normalmente (é um número fixo, formato sem o 9º dígito).
