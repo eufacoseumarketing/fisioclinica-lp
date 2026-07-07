@@ -64,10 +64,25 @@
     });
   }
 
+  /* Carousel — "Nossa estrutura" photo carousel, prev/next scroll by one slide */
+  var track = document.getElementById("carousel-track");
+  if (track) {
+    var prevBtn = document.querySelector(".carousel__nav--prev");
+    var nextBtn = document.querySelector(".carousel__nav--next");
+    var scrollByStep = function (dir) {
+      var slide = track.querySelector(".carousel__slide");
+      if (!slide) return;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+      track.scrollBy({ left: dir * (slide.getBoundingClientRect().width + gap), behavior: "smooth" });
+    };
+    if (prevBtn) prevBtn.addEventListener("click", function () { scrollByStep(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { scrollByStep(1); });
+  }
+
   /* Reveal-on-scroll: each group (a heading, or the cards inside one grid)
      cascades independently, so items stagger in relative to their own siblings. */
   var STEP_MS = 90;
-  var revealContainers = document.querySelectorAll(".cards-3, .cards-2, .galeria__grid");
+  var revealContainers = document.querySelectorAll(".cards-3, .cards-2, .carousel__track");
   revealContainers.forEach(function (container) {
     Array.prototype.forEach.call(container.children, function (el, i) {
       el.classList.add("reveal");
