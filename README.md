@@ -11,6 +11,7 @@ Site estático, **HTML + CSS + JS puros, sem frameworks e sem build step**, otim
 - **Imagens em WebP responsivo**, com `srcset`/`sizes` por seção, `loading="lazy"` fora do hero, e `fetchpriority="high"` na imagem do hero (LCP).
 - **Vídeo (VSL) carregado sob demanda.** O arquivo (`assets/video/vsl.mp4`, ~4MB) só é baixado quando o usuário clica em play — não entra no carregamento inicial da página.
 - **Lightbox nativo** (sem lib) nas fotos de "Nossa Estrutura" e "Sobre nós" — clique/tap para ampliar, com suporte a teclado (Enter/Espaço/Esc) e fechamento por clique fora.
+- **Carrossel nativo** (scroll-snap + JS, sem lib) na seção "Nossa Estrutura" — setas no desktop, swipe/touch no mobile. Fotos ficam em `assets/img/carrossel-*`.
 - **Acessibilidade básica**: skip-link, `aria-*` no menu mobile, accordion e lightbox, textos alternativos descritivos em todas as imagens.
 - **Performance**: página inicial carrega ~300KB, sem dependências externas de terceiros (exceto o iframe do Google Maps na seção de contato).
 
