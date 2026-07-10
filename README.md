@@ -13,7 +13,8 @@ Site estático, **HTML + CSS + JS puros, sem frameworks e sem build step**, otim
 - **Lightbox nativo** (sem lib) nas fotos de "Nossa Estrutura" e "Sobre nós" — clique/tap para ampliar, com suporte a teclado (Enter/Espaço/Esc) e fechamento por clique fora.
 - **Carrossel nativo** (scroll-snap + JS, sem lib) na seção "Nossa Estrutura" — setas no desktop, swipe/touch no mobile. Fotos ficam em `assets/img/carrossel-*`.
 - **Acessibilidade básica**: skip-link, `aria-*` no menu mobile, accordion e lightbox, textos alternativos descritivos em todas as imagens.
-- **Performance**: página inicial carrega ~300KB, sem dependências externas de terceiros (exceto o iframe do Google Maps na seção de contato).
+- **Performance**: página inicial carrega ~300KB, sem dependências externas de terceiros além do iframe do Google Maps (seção de contato) e do Google Tag Manager (ver abaixo).
+- **Google Tag Manager**: container `GTM-NT57VJGP`. Snippet padrão do Google (script assíncrono no `<head>`, logo após o `<meta charset>`; `<noscript>` logo após a abertura do `<body>`) — sem alterações, para manter compatível com qualquer tag configurada futuramente dentro do GTM. Como o script é carregado de forma assíncrona (`async`), ele não bloqueia a renderização da página.
 
 ## Estrutura de pastas
 
